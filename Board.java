@@ -1,4 +1,3 @@
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 //import javax.swing.ImageIcon;
@@ -13,7 +12,7 @@ import java.awt.GridLayout;
 
 public class Board extends JFrame {
     JPanel myboard;
-    public JPanel squares;
+    private JPanel[][] squares;
     JButton back;
 
     public Board() {
@@ -103,21 +102,21 @@ public class Board extends JFrame {
         player2.add(name2);
 
         myboard.setLayout(new GridLayout(8, 8));
-        squares = new JPanel();
-       left.add(back);
-       myboard.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        myboard.setPreferredSize(new Dimension(600, 600));
+        squares = new JPanel[8][8];
+        left.add(back);
 
       
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
-                squares = new JPanel();
+                squares[i][j] = new JPanel(new BorderLayout());
                 //to tyler, the % is used to determain the remainder to determain color
                 if ((i + j) % 2 == 0) {
-                    squares.setBackground(new Color (170, 160, 150));
+                    squares[i][j].setBackground(new Color (170, 160, 150));
                 } else {
-                    squares.setBackground(new Color (40, 30, 30));
+                    squares[i][j].setBackground(new Color (40, 30, 30));
                 }
-                myboard.add(squares);
+                myboard.add(squares[i][j]);
             }
         }
         
@@ -133,16 +132,19 @@ public class Board extends JFrame {
         player2.setBackground(new Color(200, 0, 0));
         left.setBackground(new Color(200, 200, 200));
         right.setBackground(new Color(200, 200, 200));
-        myboard.setBounds(100,100, 600, 600);
         add(player1, BorderLayout.SOUTH);
         add(player2, BorderLayout.NORTH);   
         add(left, BorderLayout.WEST);
         add(right, BorderLayout.EAST);
     }
 
+    public void addPiece(Piece piece, int row, int column) {
+        squares[row][column].add(piece.drawPiece(), BorderLayout.CENTER);
+    }
+
     public void setup() {
         this.add(myboard, BorderLayout.CENTER);
-        setSize(800, 800);
+        pack();
         setResizable(false); 
         setVisible(true); 
     }
