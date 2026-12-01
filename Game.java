@@ -21,7 +21,19 @@ public class Game {
         for(int i = 0; i < 2; i++) {
             for(int j = 0; j < 16; j++) {
                 if(i == 0) {
-                    pieces[i][j] = new Rook(PieceColor.BLACK);
+                    if(j== 0 || j == 7) {
+                        pieces[i][j] = new Rook(PieceColor.BLACK);
+                    } else if(j == 1 || j == 6) {
+                        pieces[i][j] = new Knight(PieceColor.BLACK);
+                    } else if(j == 2 || j == 5) {
+                        pieces[i][j] = new Bishop(PieceColor.BLACK);
+                    } else if(j == 3) {
+                        pieces[i][j] = new Queen(PieceColor.BLACK); 
+                    } else if(j == 4) {
+                        pieces[i][j] = new King(PieceColor.BLACK); 
+                    } else {
+                        pieces[i][j] = new Pawn(PieceColor.BLACK);
+                    }
                     if(j < 8) {
                         pieces[i][j].setBounds(118 + 71 * j, 116 + 71 * i, 50, 50); // Set bounds for each piece
                     } else {
@@ -31,8 +43,19 @@ public class Game {
                     // Initialize pieces for player 1
                 }
                 else {
-                    pieces[i][j] = new Rook(PieceColor.WHITE);
-                    if(j < 8) {
+                    if(j== 8 || j == 15) {
+                        pieces[i][j] = new Rook(PieceColor.WHITE);
+                    } else if(j == 9 || j == 14) {
+                        pieces[i][j] = new Knight(PieceColor.WHITE);
+                    } else if(j == 10 || j == 13) {
+                        pieces[i][j] = new Bishop(PieceColor.WHITE);
+                    } else if(j == 11) {
+                        pieces[i][j] = new Queen(PieceColor.WHITE);
+                    } else if(j == 12) {
+                        pieces[i][j] = new King(PieceColor.WHITE); 
+                    } else {
+                        pieces[i][j] = new Pawn(PieceColor.WHITE);
+                    }                    if(j < 8) {
                         pieces[i][j].setBounds(118 + 71 * j,447 + 71 * i, 50, 50); // Set bounds for each piece
                     } else {
                         pieces[i][j].setBounds(118 + 71 * (j - 8), 447 + 71 * (i + 1), 50, 50); // Set bounds for each piece
