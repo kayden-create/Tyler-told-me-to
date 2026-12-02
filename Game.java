@@ -19,7 +19,7 @@ public class Game {
         
         menu.display();
        playerIsWhite = rand.nextBoolean();
-       board.setStartingTurn(playerIsWhite ? PieceColor.WHITE : PieceColor.BLACK);
+       board.setMainPlayerWhite(playerIsWhite);
     if(playerIsWhite == true) {
         for(int i = 0; i < 2; i++) {
             for(int j = 0; j < 8; j++) {
@@ -76,9 +76,9 @@ public class Game {
                         pieces[i][j] = new Knight(PieceColor.BLACK);
                     } else if(j == 2 || j == 5) {
                         pieces[i][j] = new Bishop(PieceColor.BLACK);
-                    } else if(j == 3) {
-                        pieces[i][j] = new Queen(PieceColor.BLACK); 
                     } else if(j == 4) {
+                        pieces[i][j] = new Queen(PieceColor.BLACK); 
+                    } else if(j == 3) {
                         pieces[i][j] = new King(PieceColor.BLACK); 
                     }
                 }
@@ -98,9 +98,9 @@ public class Game {
                             pieces[i][j] = new Knight(PieceColor.WHITE);
                         } else if(j == 2 || j == 5) {
                             pieces[i][j] = new Bishop(PieceColor.WHITE);
-                        } else if(j == 3) {
-                            pieces[i][j] = new Queen(PieceColor.WHITE);
                         } else if(j == 4) {
+                            pieces[i][j] = new Queen(PieceColor.WHITE);
+                        } else if(j == 3) {
                             pieces[i][j] = new King(PieceColor.WHITE);
                         }
                     } else if(i == 1) {
