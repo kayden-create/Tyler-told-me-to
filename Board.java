@@ -23,6 +23,7 @@ public class Board extends JFrame {
     private final Piece[][] pieces = new Piece[8][8];
     private final Moving moving = new Moving();
     private PieceColor currentTurn = PieceColor.WHITE;
+    private boolean mainPlayerWhite = true;
     private int selectedRow = -1;
     private int selectedColumn = -1;
     private int dragFromRow = -1;
@@ -124,11 +125,13 @@ public class Board extends JFrame {
         add(left, BorderLayout.WEST);
         add(right, BorderLayout.EAST);
 
-        createBoard();
     }
 
     public void addPiece(Piece piece, int row, int column) {
         pieces[row][column] = piece;
+        if (squares == null) {
+            return;
+        }
         squares[row][column].removeAll();
         JLabel pieceLabel = piece.drawPiece();
         addPieceListeners(pieceLabel);
@@ -137,21 +140,33 @@ public class Board extends JFrame {
         squares[row][column].repaint();
     }
 
-    public void setup() {
+    public void setupChess() {
         clearSelection();
-        remove(boardArea);
-        createBoard();
+        if (boardArea != null) {
+            remove(boardArea);
+        }
+        createBoardChess();
         add(boardArea, BorderLayout.CENTER);
         pack();
         setResizable(true);
         setVisible(true); 
     }
-
-    void setStartingTurn(PieceColor color) {
-        currentTurn = color;
+    public void setupCheckers() {
+        clearSelection();
+        if (boardArea != null) {
+            remove(boardArea);
+        }
+        createBoardCheckers();
+        add(boardArea, BorderLayout.CENTER);
+        pack();
+        setResizable(true);
+        setVisible(true); 
+    }
+    void setMainPlayerWhite(boolean white) {
+        mainPlayerWhite = white;
     }
 
-    private void createBoard() {
+    private void createBoardChess() {
         myboard = new JPanel(new GridLayout(8, 8));
         myboard.setPreferredSize(new Dimension(600, 600));
         squares = new JPanel[8][8];
@@ -175,8 +190,12 @@ public class Board extends JFrame {
             }
         }
 
-        String[] files = {"a", "b", "c", "d", "e", "f", "g", "h"};
-        String[] ranks = {"8", "7", "6", "5", "4", "3", "2", "1"};
+        String[] files = mainPlayerWhite
+                ? new String[] {"a", "b", "c", "d", "e", "f", "g", "h"}
+                : new String[] {"h", "g", "f", "e", "d", "c", "b", "a"};
+        String[] ranks = mainPlayerWhite
+                ? new String[] {"8", "7", "6", "5", "4", "3", "2", "1"}
+                : new String[] {"1", "2", "3", "4", "5", "6", "7", "8"};
         JPanel fileLabels = new JPanel(new GridLayout(1, files.length));
         JPanel rankLabels = new JPanel(new GridLayout(ranks.length, 1));
         for (String file : files) {
@@ -192,8 +211,55 @@ public class Board extends JFrame {
         boardArea.add(rankLabels, BorderLayout.WEST);
         boardArea.add(myboard, BorderLayout.CENTER);
         boardArea.add(fileLabels, BorderLayout.SOUTH);
-    }
 
+    }
+    private void createBoardCheckers() {
+        myboard = new JPanel(new GridLayout(8, 8));
+        myboard.setPreferredSize(new Dimension(600, 600));
+        squares = new JPanel[8][8];
+
+        for (int row = 0; row < 8; row++) {
+            for (int column = 0; column < 8; column++) {
+                squares[row][column] = new JPanel(new BorderLayout());
+                squares[row][column].setBorder(BorderFactory.createEmptyBorder());
+                addSquareClickListener(squares[row][column], row, column);
+                if ((row + column) % 2 == 0) {
+                    squares[row][column].setBackground(new Color(170, 160, 150));
+                } else {
+                    squares[row][column].setBackground(new Color(40, 30, 30));
+                }
+                if (pieces[row][column] != null) {
+                    JLabel pieceLabel = pieces[row][column].drawPiece();
+                    addPieceListeners(pieceLabel);
+                    squares[row][column].add(pieceLabel, BorderLayout.CENTER);
+                }
+                myboard.add(squares[row][column]);
+            }
+        }
+
+        String[] files = mainPlayerWhite
+                ? new String[] {"a", "b", "c", "d", "e", "f", "g", "h"}
+                : new String[] {"h", "g", "f", "e", "d", "c", "b", "a"};
+        String[] ranks = mainPlayerWhite
+                ? new String[] {"8", "7", "6", "5", "4", "3", "2", "1"}
+                : new String[] {"1", "2", "3", "4", "5", "6", "7", "8"};
+        JPanel fileLabels = new JPanel(new GridLayout(1, files.length));
+        JPanel rankLabels = new JPanel(new GridLayout(ranks.length, 1));
+        for (String file : files) {
+            fileLabels.add(createCoordinateLabel(file));
+        }
+        for (String rank : ranks) {
+            rankLabels.add(createCoordinateLabel(rank));
+        }
+        fileLabels.setPreferredSize(new Dimension(600, 24));
+        rankLabels.setPreferredSize(new Dimension(24, 600));
+
+        boardArea = new JPanel(new BorderLayout());
+        boardArea.add(rankLabels, BorderLayout.WEST);
+        boardArea.add(myboard, BorderLayout.CENTER);
+        boardArea.add(fileLabels, BorderLayout.SOUTH);
+
+    }
     private void addSquareClickListener(JPanel square, int row, int column) {
         square.addMouseListener(new MouseAdapter() {
             @Override
@@ -369,5 +435,4 @@ public class Board extends JFrame {
     void undisplay() {
         setVisible(false);
     }
-
 }

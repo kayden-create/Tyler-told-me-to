@@ -2,24 +2,34 @@
 import java.util.Random;
 //import javax.swing.JFrame;
 //import java.awt.Color;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 public class Game {
+    private boolean isChess;
+
+    private void setupGame(Board board, boolean chess) {
+        isChess = chess;
+        if (isChess) {
+            board.setupChess();
+        } else {
+            board.setupCheckers();
+        }
+    }
+
     public static void main(String [] args){
         Piece pieces[][] = new Piece[8][8];
         Random rand = new Random();
         boolean playerIsWhite;
-        boolean player1Turn = true;
         //Scanner scan = new Scanner(System.in);
         //Random rand = new Random();
         //JFrame frame = new JFrame("Game Window");   
-        Board board = new Board();
+        Board chessBoard = new Board();
+        Board checkersBoard = new Board();
         Menu menu = new Menu();
-
+        Game game = new Game();
         
         menu.display();
        playerIsWhite = rand.nextBoolean();
-       board.setStartingTurn(playerIsWhite ? PieceColor.WHITE : PieceColor.BLACK);
+       chessBoard.setMainPlayerWhite(playerIsWhite);
+       
     if(playerIsWhite == true) {
         for(int i = 0; i < 2; i++) {
             for(int j = 0; j < 8; j++) {
@@ -39,7 +49,7 @@ public class Game {
                     if(i==1) {
                         pieces[i][j] = new Pawn(PieceColor.BLACK);
                     }
-                    board.addPiece(pieces[i][j], i, j);
+                    chessBoard.addPiece(pieces[i][j], i, j);
                     // Initialize pieces for player 1
                 }
             }
@@ -60,7 +70,7 @@ public class Game {
                     } else if(i == 6) {
                         pieces[i][j] = new Pawn(PieceColor.WHITE);
                     }
-                    board.addPiece(pieces[i][j], i, j);
+                    chessBoard.addPiece(pieces[i][j], i, j);
                     // Initialize pieces for player 2
                 }
 
@@ -76,16 +86,16 @@ public class Game {
                         pieces[i][j] = new Knight(PieceColor.BLACK);
                     } else if(j == 2 || j == 5) {
                         pieces[i][j] = new Bishop(PieceColor.BLACK);
-                    } else if(j == 3) {
-                        pieces[i][j] = new Queen(PieceColor.BLACK); 
                     } else if(j == 4) {
+                        pieces[i][j] = new Queen(PieceColor.BLACK); 
+                    } else if(j == 3) {
                         pieces[i][j] = new King(PieceColor.BLACK); 
                     }
                 }
                     if(i==6) {
                         pieces[i][j] = new Pawn(PieceColor.BLACK);
                     }
-                    board.addPiece(pieces[i][j], i, j);
+                    chessBoard.addPiece(pieces[i][j], i, j);
                     // Initialize pieces for player 1
                 }
             }
@@ -98,15 +108,15 @@ public class Game {
                             pieces[i][j] = new Knight(PieceColor.WHITE);
                         } else if(j == 2 || j == 5) {
                             pieces[i][j] = new Bishop(PieceColor.WHITE);
-                        } else if(j == 3) {
-                            pieces[i][j] = new Queen(PieceColor.WHITE);
                         } else if(j == 4) {
+                            pieces[i][j] = new Queen(PieceColor.WHITE);
+                        } else if(j == 3) {
                             pieces[i][j] = new King(PieceColor.WHITE);
                         }
                     } else if(i == 1) {
                         pieces[i][j] = new Pawn(PieceColor.WHITE);
                     }
-                    board.addPiece(pieces[i][j], i, j);
+                    chessBoard.addPiece(pieces[i][j], i, j);
                     // Initialize pieces for player 2
                 }
 
@@ -114,13 +124,13 @@ public class Game {
         }
         menu.button.addActionListener(e -> {
             System.out.println("Chess Game Started");
-            board.setup();
+            game.setupGame(chessBoard, true);
             menu.undisplay(); // Close the start window
         });
 
          menu.button2.addActionListener(e -> {
             System.out.println("Checkers Game Started");
-            board.setup();
+            game.setupGame(checkersBoard, false);
             menu.undisplay();// Close the start window
         });
         
@@ -130,11 +140,13 @@ public class Game {
             menu.undisplay();
         });
 
-        board.back.addActionListener(e -> {
+        java.awt.event.ActionListener returnToMenu = e -> {
             menu.display(); 
-            board.undisplay(); // Close the board window 
-    
-        });
+            chessBoard.undisplay();
+            checkersBoard.undisplay(); // Close the board window 
+        };
+        chessBoard.back.addActionListener(returnToMenu);
+        checkersBoard.back.addActionListener(returnToMenu);
         
 
            // scan.close();
