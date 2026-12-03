@@ -33,4 +33,26 @@ public class Moving {
         // This can include checking the piece's movement rules, capturing rules, etc.
         return true; // Placeholder for actual validation logic
     }
+    public boolean capturePiece(Piece[][] positions, int fromRow, int fromColumn, int toRow, int toColumn) {
+        if (positions == null
+                || !isInBounds(positions, fromRow, fromColumn)
+                || !isInBounds(positions, toRow, toColumn)
+                || (fromRow == toRow && fromColumn == toColumn
+                || !isValidMove(positions[fromRow][fromColumn], fromRow, fromColumn, toRow, toColumn)
+                )) {
+            return false;
+        }
+
+        Piece piece = positions[fromRow][fromColumn];
+        Piece destinationPiece = positions[toRow][toColumn];
+        if (piece == null
+                || destinationPiece == null
+                || destinationPiece.getColor() == piece.getColor()) {
+            return false;
+        }
+
+        positions[toRow][toColumn] = piece;
+        positions[fromRow][fromColumn] = null;
+        return true;
+    }
 }

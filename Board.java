@@ -111,9 +111,6 @@ public class Board extends JFrame {
         player2.add(name2);
 
         left.add(back);
-
-        player1.setPreferredSize(new Dimension(100,100));
-        player2.setPreferredSize(new Dimension(100,100));
         left.setPreferredSize(new Dimension(100,100));
         right.setPreferredSize(new Dimension(100,100));
         player1.setBackground(new Color(0, 0, 200));
@@ -189,7 +186,7 @@ public class Board extends JFrame {
                 myboard.add(squares[row][column]);
             }
         }
-
+// ? and : work as a if else logic operator
         String[] files = mainPlayerWhite
                 ? new String[] {"a", "b", "c", "d", "e", "f", "g", "h"}
                 : new String[] {"h", "g", "f", "e", "d", "c", "b", "a"};
@@ -396,7 +393,7 @@ public class Board extends JFrame {
     private void selectSquare(int row, int column) {
         selectedRow = row;
         selectedColumn = column;
-        squares[row][column].setBorder(BorderFactory.createLineBorder(Color.YELLOW, 3));
+        squares[row][column].setBorder(BorderFactory.createLineBorder(Color.white, 3));
     }
 
     private void clearSelection() {

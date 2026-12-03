@@ -2,7 +2,7 @@
 import javax.swing.JLabel;
 
 enum PieceType {
-    PAWN, ROOK, KNIGHT, BISHOP, QUEEN, KING
+    PAWN, ROOK, KNIGHT, BISHOP, QUEEN, KING, CHECKER, KINGCHECKER
 }
 
 enum PieceColor {

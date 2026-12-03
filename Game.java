@@ -1,4 +1,5 @@
 //import java.util.Scanner;
+import java.awt.Dimension;
 import java.util.Random;
 //import javax.swing.JFrame;
 //import java.awt.Color;
@@ -18,14 +19,12 @@ public class Game {
         Piece pieces[][] = new Piece[8][8];
         Random rand = new Random();
         boolean playerIsWhite;
-        //Scanner scan = new Scanner(System.in);
-        //Random rand = new Random();
-        //JFrame frame = new JFrame("Game Window");   
         Board chessBoard = new Board();
         Board checkersBoard = new Board();
         Menu menu = new Menu();
         Game game = new Game();
-        
+        chessBoard.setMinimumSize(new Dimension(620 , 550));
+        checkersBoard.setMinimumSize(new Dimension(620 , 550));
         menu.display();
        playerIsWhite = rand.nextBoolean();
        chessBoard.setMainPlayerWhite(playerIsWhite);
@@ -120,6 +119,48 @@ public class Game {
                     // Initialize pieces for player 2
                 }
 
+            }
+        }
+
+        //sets up the checkers board with pieces
+        if(playerIsWhite == true) {
+        for(int i = 0; i < 3; i++) {
+            for(int j = 0; j < 8; j++) {
+               if((i + j) % 2 == 1) {
+                    pieces[i][j] = new Checker(PieceColor.BLACK);
+                    checkersBoard.addPiece(pieces[i][j], i, j);
+                    // Initialize pieces for player 1
+                }
+            }
+        }
+            for(int i = 5; i < 8; i++) {
+                for(int j = 0; j < 8; j++) {
+             if((i + j) % 2 == 1) {
+                    pieces[i][j] = new Checker(PieceColor.WHITE);
+                    checkersBoard.addPiece(pieces[i][j], i, j);
+                    // Initialize pieces for player 2
+                }
+              }
+            }
+        }
+            if(playerIsWhite == false) {
+        for(int i = 5; i < 8; i++) {
+            for(int j = 0; j < 8; j++) {
+                if ((i + j) % 2 == 1) {
+                    pieces[i][j] = new Checker(PieceColor.BLACK);
+                    checkersBoard.addPiece(pieces[i][j], i, j);
+                    // Initialize pieces for player 1
+                }
+            }
+            }
+            for(int i = 0; i < 3; i++) {
+                for(int j = 0; j < 8; j++) {
+                  if ((i + j) % 2 == 1) {  
+                    pieces[i][j] = new Checker(PieceColor.WHITE);
+                    checkersBoard.addPiece(pieces[i][j], i, j);
+                    // Initialize pieces for player 2
+                }
+                }
             }
         }
         menu.button.addActionListener(e -> {
