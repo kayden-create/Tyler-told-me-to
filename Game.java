@@ -1,5 +1,6 @@
 //import java.util.Scanner;
-import java.util.Random;
+import java.awt.Dimension;
+//import java.util.Random;
 //import javax.swing.JFrame;
 //import java.awt.Color;
 public class Game {
@@ -16,21 +17,14 @@ public class Game {
 
     public static void main(String [] args){
         Piece pieces[][] = new Piece[8][8];
-        Random rand = new Random();
-        boolean playerIsWhite;
-        //Scanner scan = new Scanner(System.in);
-        //Random rand = new Random();
-        //JFrame frame = new JFrame("Game Window");   
+        Piece checkersPieces[][] = new Piece[8][8];
         Board chessBoard = new Board();
         Board checkersBoard = new Board();
         Menu menu = new Menu();
         Game game = new Game();
-        
-        menu.display();
-       playerIsWhite = rand.nextBoolean();
-       chessBoard.setMainPlayerWhite(playerIsWhite);
-       
-    if(playerIsWhite == true) {
+        chessBoard.setMinimumSize(new Dimension(620 , 550));
+        checkersBoard.setMinimumSize(new Dimension(620 , 550));
+        menu.display();       
         for(int i = 0; i < 2; i++) {
             for(int j = 0; j < 8; j++) {
                 if(i == 0) {
@@ -75,53 +69,28 @@ public class Game {
                 }
 
             }
-        }
-            if(playerIsWhite == false) {
-        for(int i = 6; i < 8; i++) {
+
+        //sets up the checkers board with pieces
+
+        for(int i = 0; i < 3; i++) {
             for(int j = 0; j < 8; j++) {
-                if(i == 7) {
-                    if(j== 0 || j == 7) {
-                        pieces[i][j] = new Rook(PieceColor.BLACK);
-                    } else if(j == 1 || j == 6) {
-                        pieces[i][j] = new Knight(PieceColor.BLACK);
-                    } else if(j == 2 || j == 5) {
-                        pieces[i][j] = new Bishop(PieceColor.BLACK);
-                    } else if(j == 4) {
-                        pieces[i][j] = new Queen(PieceColor.BLACK); 
-                    } else if(j == 3) {
-                        pieces[i][j] = new King(PieceColor.BLACK); 
-                    }
-                }
-                    if(i==6) {
-                        pieces[i][j] = new Pawn(PieceColor.BLACK);
-                    }
-                    chessBoard.addPiece(pieces[i][j], i, j);
+               if((i + j) % 2 == 1) {
+                    checkersPieces[i][j] = new Checker(PieceColor.BLACK);
+                    checkersBoard.addPiece(checkersPieces[i][j], i, j);
                     // Initialize pieces for player 1
                 }
             }
-            for(int i = 0; i < 2; i++) {
+        }
+            for(int i = 5; i < 8; i++) {
                 for(int j = 0; j < 8; j++) {
-                    if(i == 0) {
-                        if(j == 0 || j == 7) {
-                            pieces[i][j] = new Rook(PieceColor.WHITE);
-                        } else if(j == 1 || j == 6) {
-                            pieces[i][j] = new Knight(PieceColor.WHITE);
-                        } else if(j == 2 || j == 5) {
-                            pieces[i][j] = new Bishop(PieceColor.WHITE);
-                        } else if(j == 4) {
-                            pieces[i][j] = new Queen(PieceColor.WHITE);
-                        } else if(j == 3) {
-                            pieces[i][j] = new King(PieceColor.WHITE);
-                        }
-                    } else if(i == 1) {
-                        pieces[i][j] = new Pawn(PieceColor.WHITE);
-                    }
-                    chessBoard.addPiece(pieces[i][j], i, j);
+             if((i + j) % 2 == 1) {
+                    checkersPieces[i][j] = new Checker(PieceColor.WHITE);
+                    checkersBoard.addPiece(checkersPieces[i][j], i, j);
                     // Initialize pieces for player 2
                 }
-
+              }
             }
-        }
+            
         menu.button.addActionListener(e -> {
             System.out.println("Chess Game Started");
             game.setupGame(chessBoard, true);

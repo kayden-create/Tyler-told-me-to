@@ -23,7 +23,6 @@ public class Board extends JFrame {
     private final Piece[][] pieces = new Piece[8][8];
     private final Moving moving = new Moving();
     private PieceColor currentTurn = PieceColor.WHITE;
-    private boolean mainPlayerWhite = true;
     private int selectedRow = -1;
     private int selectedColumn = -1;
     private int dragFromRow = -1;
@@ -111,9 +110,6 @@ public class Board extends JFrame {
         player2.add(name2);
 
         left.add(back);
-
-        player1.setPreferredSize(new Dimension(100,100));
-        player2.setPreferredSize(new Dimension(100,100));
         left.setPreferredSize(new Dimension(100,100));
         right.setPreferredSize(new Dimension(100,100));
         player1.setBackground(new Color(0, 0, 200));
@@ -162,9 +158,6 @@ public class Board extends JFrame {
         setResizable(true);
         setVisible(true); 
     }
-    void setMainPlayerWhite(boolean white) {
-        mainPlayerWhite = white;
-    }
 
     private void createBoardChess() {
         myboard = new JPanel(new GridLayout(8, 8));
@@ -189,13 +182,10 @@ public class Board extends JFrame {
                 myboard.add(squares[row][column]);
             }
         }
+// ? and : work as a if else logic operator
+        String[] files = new String[] {"a", "b", "c", "d", "e", "f", "g", "h"};
 
-        String[] files = mainPlayerWhite
-                ? new String[] {"a", "b", "c", "d", "e", "f", "g", "h"}
-                : new String[] {"h", "g", "f", "e", "d", "c", "b", "a"};
-        String[] ranks = mainPlayerWhite
-                ? new String[] {"8", "7", "6", "5", "4", "3", "2", "1"}
-                : new String[] {"1", "2", "3", "4", "5", "6", "7", "8"};
+        String[] ranks = new String[] {"8", "7", "6", "5", "4", "3", "2", "1"};
         JPanel fileLabels = new JPanel(new GridLayout(1, files.length));
         JPanel rankLabels = new JPanel(new GridLayout(ranks.length, 1));
         for (String file : files) {
@@ -237,12 +227,8 @@ public class Board extends JFrame {
             }
         }
 
-        String[] files = mainPlayerWhite
-                ? new String[] {"a", "b", "c", "d", "e", "f", "g", "h"}
-                : new String[] {"h", "g", "f", "e", "d", "c", "b", "a"};
-        String[] ranks = mainPlayerWhite
-                ? new String[] {"8", "7", "6", "5", "4", "3", "2", "1"}
-                : new String[] {"1", "2", "3", "4", "5", "6", "7", "8"};
+        String[] files = new String[] {"a", "b", "c", "d", "e", "f", "g", "h"};
+        String[] ranks = new String[] {"8", "7", "6", "5", "4", "3", "2", "1"};
         JPanel fileLabels = new JPanel(new GridLayout(1, files.length));
         JPanel rankLabels = new JPanel(new GridLayout(ranks.length, 1));
         for (String file : files) {
@@ -285,10 +271,7 @@ public class Board extends JFrame {
         int fromRow = selectedRow;
         int fromColumn = selectedColumn;
         if (moving.movePiece(pieces, fromRow, fromColumn, row, column)) {
-            switchTurn();
-            clearSelection();
-            refreshSquare(fromRow, fromColumn);
-            refreshSquare(row, column);
+            completeMove();
         } else if (isCurrentTurnPiece(row, column)) {
             clearSelection();
             selectSquare(row, column);
@@ -319,10 +302,7 @@ public class Board extends JFrame {
         int fromColumn = dragFromColumn;
         if (isCurrentTurnPiece(fromRow, fromColumn)
                 && moving.movePiece(pieces, fromRow, fromColumn, destination.x, destination.y)) {
-            switchTurn();
-            clearSelection();
-            refreshSquare(fromRow, fromColumn);
-            refreshSquare(destination.x, destination.y);
+            completeMove();
         } else {
             clearSelection();
             if (isCurrentTurnPiece(fromRow, fromColumn)) {
@@ -330,20 +310,43 @@ public class Board extends JFrame {
             }
         }
     }
-
-    private boolean isCurrentTurnPiece(int row, int column) {
+//decides if the it is the turn and actually a piece being clicked
+    public boolean isCurrentTurnPiece(int row, int column) {
         return row >= 0
                 && row < pieces.length
                 && column >= 0
                 && column < pieces[row].length
                 && pieces[row][column] != null
                 && pieces[row][column].getColor() == currentTurn;
+             
     }
-
-    private void switchTurn() {
+public PieceColor getCurrentTurn() {
+        return currentTurn;
+    }
+    public void switchTurn() {
         currentTurn = currentTurn == PieceColor.WHITE ? PieceColor.BLACK : PieceColor.WHITE;
     }
 
+    private void completeMove() {
+        switchTurn();
+        clearSelection();
+        rotateBoard();
+    }
+
+    private void rotateBoard() {
+        for (int row = 0; row < pieces.length / 2; row++) {
+            for (int column = 0; column < pieces[row].length; column++) {
+                int oppositeRow = pieces.length - 1 - row;
+                int oppositeColumn = pieces[row].length - 1 - column;
+                Piece piece = pieces[row][column];
+                pieces[row][column] = pieces[oppositeRow][oppositeColumn];
+                pieces[oppositeRow][oppositeColumn] = piece;
+            }
+        }
+        refreshBoard();
+    }
+
+//helps decide how the piece is being moved and if it can be moved to the target square
     private void beginPieceDrag(MouseEvent event) {
         draggedPieceLabel = pieces[dragFromRow][dragFromColumn].drawPiece();
         dragOffset = dragStartPoint;
@@ -396,7 +399,7 @@ public class Board extends JFrame {
     private void selectSquare(int row, int column) {
         selectedRow = row;
         selectedColumn = column;
-        squares[row][column].setBorder(BorderFactory.createLineBorder(Color.YELLOW, 3));
+        squares[row][column].setBorder(BorderFactory.createLineBorder(Color.white, 3));
     }
 
     private void clearSelection() {
@@ -407,16 +410,23 @@ public class Board extends JFrame {
         }
     }
 
-    private void refreshSquare(int row, int column) {
-        JPanel square = squares[row][column];
-        square.removeAll();
-        if (pieces[row][column] != null) {
-            JLabel pieceLabel = pieces[row][column].drawPiece();
-            addPieceListeners(pieceLabel);
-            square.add(pieceLabel, BorderLayout.CENTER);
+    private void refreshBoard() {
+        for (int row = 0; row < squares.length; row++) {
+            for (int column = 0; column < squares[row].length; column++) {
+                squares[row][column].removeAll();
+            }
         }
-        square.revalidate();
-        square.repaint();
+        for (int row = 0; row < pieces.length; row++) {
+            for (int column = 0; column < pieces[row].length; column++) {
+                if (pieces[row][column] != null) {
+                    JLabel pieceLabel = pieces[row][column].drawPiece();
+                    addPieceListeners(pieceLabel);
+                    squares[row][column].add(pieceLabel, BorderLayout.CENTER);
+                }
+                squares[row][column].revalidate();
+                squares[row][column].repaint();
+            }
+        }
     }
 
     private void addPieceListeners(JLabel pieceLabel) {
