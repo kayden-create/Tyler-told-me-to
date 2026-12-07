@@ -29,8 +29,20 @@ public class Moving {
                 && column < positions[row].length;
     }
     private boolean isValidMove(Piece piece, int fromRow, int fromColumn, int toRow, int toColumn) {
-        // Implement the logic to check if the move is valid for the specific piece type
-        // This can include checking the piece's movement rules, capturing rules, etc.
+        if (PieceType.CHECKER == piece.getType()) {
+               if((toRow + toColumn) % 2 == 1) {
+                   return true; // Placeholder for actual validation logic
+                }
+                else {
+                    return false; // Placeholder for actual validation logic
+                }
+            }
+        
+         if (PieceType.PAWN == piece.getType()) {
+
+            return true; // Placeholder for actual validation logic
+        }
+  
         return true; // Placeholder for actual validation logic
     }
     public boolean capturePiece(Piece[][] positions, int fromRow, int fromColumn, int toRow, int toColumn) {
