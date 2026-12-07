@@ -34,14 +34,22 @@ public class Moving {
                    return true; // Placeholder for actual validation logic
                 }
                 else {
-                    return false; // Placeholder for actual validation logic
+                    return false; 
                 }
             }
         
-         if (PieceType.PAWN == piece.getType()) {
+        if (PieceType.PAWN == piece.getType()) {
+            // Straight forward (1 or 2 squares)
+            if (toColumn == fromColumn) {
+                if ((toRow == fromRow - 2 && fromRow == 6) || (toRow == fromRow - 1)) {
+                    return true;
+                }
+            }
+            // Diagonal capture geometry (1 column left/right, 1 row forward)
 
-            return true; // Placeholder for actual validation logic
-        }
+     
+        return false;
+    }
   
         return true; // Placeholder for actual validation logic
     }
