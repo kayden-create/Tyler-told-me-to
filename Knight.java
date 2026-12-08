@@ -56,4 +56,8 @@ public class Knight implements Piece {
     public PieceColor getColor(){
         return color;
     }
+    public PieceType setType(PieceType type) {
+        PieceType oldType = getType();
+        return oldType;
+    }
 }

@@ -3,7 +3,7 @@ import java.awt.Image;
 import javax.swing.JLabel;
 //import javax.swing.JFrame;
 
-public class Checker  implements Piece {
+public class Checker implements Piece {
     Image image;
     ImageIcon icon;
     JLabel label;
@@ -55,5 +55,9 @@ public class Checker  implements Piece {
     @Override
     public PieceColor getColor(){
         return color;
+    }
+    public PieceType setType(PieceType type) {
+        PieceType oldType = getType();
+        return oldType;
     }
 }

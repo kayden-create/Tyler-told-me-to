@@ -2,7 +2,7 @@
 import javax.swing.JLabel;
 
 enum PieceType {
-    PAWN, ROOK, KNIGHT, BISHOP, QUEEN, KING, CHECKER, KING_CHECKER
+    PAWN, ROOK, KNIGHT, BISHOP, QUEEN, KING, CHECKER, CHECKER_KING
 }
 
 enum PieceColor {
@@ -15,4 +15,5 @@ public interface Piece {
     void setBounds(int x, int y, int width, int height);
     PieceType getType();
     PieceColor getColor();
+    PieceType setType(PieceType type);
 }
