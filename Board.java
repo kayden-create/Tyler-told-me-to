@@ -327,16 +327,6 @@ public class Board extends JFrame {
                 resetBoard();
                 return true;
             }
-            //in temporary placement for actual check and checkmate logic
-            if(capturedPiece.getType()== PieceType.KING){
-                String loser;
-                String winner = mover.getColor() == PieceColor.WHITE ? "Player 1" : "Player 2";
-                if(winner.equals("Player 1")) loser = "Player 2";
-                else loser = "Player 1";
-                JOptionPane.showMessageDialog(this, winner+" has captured "+ loser+ "'s king! " + winner + " wins!");
-                resetBoard();
-                return true;
-            }
         }
         completeMove(captureMove, toRow, toColumn);
         return true;
@@ -367,6 +357,7 @@ public class Board extends JFrame {
         for (int row = 0; row < pieces.length; row++) {
             System.arraycopy(startingPieces[row], 0, pieces[row], 0, pieces[row].length);
         }
+        moving.resetCastlingRights();
         playerOneCapturedPanel.removeAll();
         playerTwoCapturedPanel.removeAll();
         playerOneCapturedPanel.revalidate();
@@ -442,6 +433,21 @@ public PieceColor getCurrentTurn() {
         switchTurn();
         clearSelection();
         rotateBoard();
+
+        if (!checkersMode) {
+            if (moving.isCheckmate(pieces, currentTurn)) {
+                String winner = currentTurn == PieceColor.WHITE ? "Player 2" : "Player 1";
+                JOptionPane.showMessageDialog(this, winner + " wins by checkmate!");
+                resetBoard();
+            } else if (moving.isInCheck(pieces, currentTurn)) {
+                JOptionPane.showMessageDialog(this, "Check!");
+            } else if (moving.isStalemate(pieces, currentTurn)) {
+                JOptionPane.showMessageDialog(this, "Draw by stalemate!");
+                resetBoard();
+            }
+            return;
+        }
+
         if (!moving.hasLegalMove(pieces, currentTurn)) {
             String Loser;
             String winner = currentTurn == PieceColor.WHITE ? "Player 2" : "Player 1";
